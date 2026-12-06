@@ -18,15 +18,6 @@ class BTBRsp extends ErythBundle {
     val target = UInt(XLEN.W)
 }
 
-class BPUTrainInfo extends ErythBundle {
-    val hit = Bool()
-    val pc = UInt(XLEN.W)
-    val target = UInt(XLEN.W)
-    val taken = Bool()
-
-    val ghr = UInt(XLEN.W)
-}
-
 class SatCnt(bits:Int) extends ErythBundle {
     val cnt = UInt(bits.W)
 
