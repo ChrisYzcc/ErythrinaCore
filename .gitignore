@@ -3,6 +3,7 @@
 !*/
 !Makefile
 !*.mk
+!/scripts/ecc.toml
 !*.scala
 !*.[cSh]
 !*.v

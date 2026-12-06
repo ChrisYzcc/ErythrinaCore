@@ -11,13 +11,17 @@ run-coremark: $(SIM_TARGET)
 	$(call git_commit, "run coremark")
 	$(SIM_TARGET) -d $(DIFF_SO) $(COREMARK_IMG) $(PERF_ARG) 2> $(BUILD_DIR)/stderr.log
 
-perf: $(PERF_VERILOG_SRC)
-	$(MAKE) -C $(YOSYS_HOME) sta \
-		DESIGN=PerfTop SDC_FILE=$(YOSYS_HOME)/scripts/default.sdc\
-		CLK_FREQ_MHZ=3000 CLK_PORT_NAME=clock O=$(BUILD_DIR)\
-		RTL_FILES="$(PERF_VERILOG_SRC)"
+ifndef CLK_FREQ_MHZ
+CLK_FREQ_MHZ := $(shell awk -F= '/^[[:space:]]*frequency_mhz[[:space:]]*=/ { print $$2 + 0; exit }' scripts/ecc.toml)
+endif
+ECC_PERF_DIR := $(BUILD_DIR)/ecc/PerfTop-$(CLK_FREQ_MHZ)MHz
 
-opt: $(PERF_VERILOG_SRC)
-	@yosys ./scripts/perf.ys > $(BUILD_DIR)/yosys.log
-	
+$(ECC_PERF_DIR)/ecc.toml: scripts/ecc.toml
+	@mkdir -p "$(@D)"
+	@cp "$<" "$@.$$$$" && mv "$@.$$$$" "$@"
+
+perf: $(PERF_VERILOG_SRC) $(ECC_PERF_DIR)/ecc.toml
+	ecc run --project "$(ECC_PERF_DIR)" --workspace synth --overwrite \
+		--set "design.frequency_mhz=$(CLK_FREQ_MHZ)"
+
 .PHONY: perf run-micro

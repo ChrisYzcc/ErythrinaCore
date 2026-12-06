@@ -1,0 +1,13 @@
+[design]
+name = "PerfTop"
+top = "PerfTop"
+# Relative to the copy in build/ecc/PerfTop-<frequency>MHz/.
+rtl = ["../../rtl_perf/PerfTop.sv"]
+clock_port = "clock"
+frequency_mhz = 500
+
+[pdk]
+name = "ics55"
+
+[flow]
+preset = "syn_sta"
