@@ -1,6 +1,6 @@
 LEVEL ?= test
-PERF_IMG = $(NPC_HOME)/ready-to-run/microbench-riscv32-npc-$(LEVEL).bin
-PERF_ARG = -t -f
+PERF_IMG = $(NPC_HOME)/ready-to-run/microbench-riscv64-$(LEVEL).bin
+PERF_ARG = -t
 
 run-micro: $(SIM_TARGET)
 	$(call git_commit, "run microbench")
