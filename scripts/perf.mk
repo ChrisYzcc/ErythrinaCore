@@ -6,7 +6,7 @@ run-micro: $(SIM_TARGET)
 	$(call git_commit, "run microbench")
 	$(SIM_TARGET) -d $(DIFF_SO) $(PERF_IMG) $(PERF_ARG) 2> $(BUILD_DIR)/stderr.log
 
-COREMARK_IMG = $(NPC_HOME)/ready-to-run/coremark-riscv32-npc.bin
+COREMARK_IMG = $(NPC_HOME)/ready-to-run/coremark-riscv64.bin
 run-coremark: $(SIM_TARGET)
 	$(call git_commit, "run coremark")
 	$(SIM_TARGET) -d $(DIFF_SO) $(COREMARK_IMG) $(PERF_ARG) 2> $(BUILD_DIR)/stderr.log

@@ -13,9 +13,10 @@ To generate Verilog:
 make verilog
 ```
 
-To generate runnable executive file:
+Build `build/emu` with either command.
 ```bash
-make verilate
+make emu        # Standard build
+make emu PGO=1  # Train Verilator with the bundled CoreMark image, then build the optimized emulator
 ```
 
 To run the simulation:
