@@ -7,7 +7,7 @@ import erythrina.frontend.{FuType, FuOpType, InstInfo}
 import erythrina.backend.rob.ROBPtr
 import erythrina.memblock.lsq.{LQPtr, SQPtr}
 import erythrina.frontend.isa.Exceptions
-import erythrina.frontend.bpu.BPUParmams
+import erythrina.frontend.bpu.BPUPredInfo
 
 class InstrState extends Bundle {
     val fetched = Bool()
@@ -84,10 +84,7 @@ class InstExInfo extends ErythBundle {
     val sqPtr = new SQPtr
 
     // branch prediction
-    val bpu_hit     = Bool()      // BPU prediction hit
-    val bpu_taken   = Bool()      // BPU prediction result
-    val bpu_target  = UInt(InstrBits.W)
-    val bpu_ghr     = UInt(BPUHistoryBits.W)
+    val bpu_pred = new BPUPredInfo
 
     val real_taken = Bool()     // real branch result
     val real_target = UInt(PAddrBits.W)
@@ -101,10 +98,7 @@ class InstExInfo extends ErythBundle {
         this.instr := inst_info.instr
         this.pc := inst_info.pc
 
-        this.bpu_hit := inst_info.bpu_hit
-        this.bpu_taken := inst_info.bpu_taken
-        this.bpu_target := inst_info.bpu_target
-        this.bpu_ghr := inst_info.bpu_ghr
+        this.bpu_pred := inst_info.bpu_pred
     }
 
     def isStore = {

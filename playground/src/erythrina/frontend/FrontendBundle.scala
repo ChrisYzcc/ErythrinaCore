@@ -3,17 +3,14 @@ package erythrina.frontend
 import chisel3._
 import chisel3.util._
 import erythrina.ErythBundle
-import erythrina.frontend.bpu.BPUParmams
+import erythrina.frontend.bpu.BPUPredInfo
 
 class InstInfo extends ErythBundle {
     val valid   = Bool()
     val instr   = UInt(InstrBits.W)
     val pc      = UInt(PAddrBits.W)
 
-    val bpu_hit     = Bool()      // BPU says: this is a branch instruction
-    val bpu_taken   = Bool()      // BPU says: let's take the branch!
-    val bpu_target  = UInt(InstrBits.W) // BPU says: branch target address
-    val bpu_ghr     = UInt(BPUHistoryBits.W) // BPU global history register
+    val bpu_pred = new BPUPredInfo
 }
 
 class InstFetchBlock extends ErythBundle {

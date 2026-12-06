@@ -146,10 +146,10 @@ class ROB extends ErythModule {
         // BPU training
         bpu_upt(i).valid := (if (i == 0) redirect.valid && entries(commitPtrExt(i).value).exception.can_commit || commit_canDeq(i) else commit_canDeq(i)) && (entries(ptr.value).fuType === FuType.bru)
         bpu_upt(i).bits.pc := entries(ptr.value).pc
-        bpu_upt(i).bits.hit := entries(ptr.value).bpu_hit
+        bpu_upt(i).bits.hit := entries(ptr.value).bpu_pred.hit
         bpu_upt(i).bits.target := entries(ptr.value).real_target
         bpu_upt(i).bits.taken := entries(ptr.value).real_taken && (entries(ptr.value).fuType === FuType.bru)
-        bpu_upt(i).bits.ghr := entries(ptr.value).bpu_ghr
+        bpu_upt(i).bits.ghr := entries(ptr.value).bpu_pred.ghr
     }
     val cmtNum = PopCount(commit_canDeq)
     commitPtrExt.foreach{case x => when (commit_canDeq.asUInt.orR) {x := x + cmtNum}}

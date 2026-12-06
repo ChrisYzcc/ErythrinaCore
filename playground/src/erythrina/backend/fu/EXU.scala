@@ -78,8 +78,8 @@ class EXU0 extends BaseEXU {
     val bru_target = bru.io.target
     val bru_rd_res = bru.io.rd_res
 
-    val direction_wrong = bru_taken =/= req_instBlk.bpu_taken
-    val target_wrong = !direction_wrong && (bru_target =/= req_instBlk.bpu_target)
+    val direction_wrong = bru_taken =/= req_instBlk.bpu_pred.taken
+    val target_wrong = !direction_wrong && (bru_target =/= req_instBlk.bpu_pred.target)
     val bru_mispredict = direction_wrong || target_wrong
 
     csr.io.valid := req.valid && req.bits.fuType === FuType.csr

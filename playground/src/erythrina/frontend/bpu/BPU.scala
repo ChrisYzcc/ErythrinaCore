@@ -97,9 +97,11 @@ class BPU extends ErythModule {
 
     for (i <- 0 until FetchWidth) {
         enq_blk.instVec(i).pc := s1_pc + (i.U << 2)
-        enq_blk.instVec(i).bpu_hit := btb.io.rsp(i).bits.hit
-        enq_blk.instVec(i).bpu_taken := d_npc_v_vec(i)
-        enq_blk.instVec(i).bpu_target := Mux(d_npc_v_vec(i), d_npc_vec(i), s_npc_vec(i))
+
+        val pred = enq_blk.instVec(i).bpu_pred
+        pred.hit := btb.io.rsp(i).bits.hit
+        pred.taken := d_npc_v_vec(i)
+        pred.target := Mux(d_npc_v_vec(i), d_npc_vec(i), s_npc_vec(i))
         
         val prev_taken = if (i == 0) false.B else d_npc_v_vec.take(i).reduce(_ || _)
         val same_cacheline = (s1_pc + (i.U << 2))(XLEN - 1, log2Ceil(CachelineSize)) === base_cacheline
