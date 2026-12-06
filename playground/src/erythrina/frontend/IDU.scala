@@ -31,8 +31,9 @@ class IDU extends ErythModule {
 
         decoder.io.in := decoder_in
 
+        val prev_redirect = if (i == 0) false.B else decoder_seq.take(i).map(_.io.redirect.valid).reduce(_ || _)
 
-        io.decode_res.bits(i).valid := decoder.io.out.valid && !io.flush
+        io.decode_res.bits(i).valid := decoder.io.out.valid && !io.flush && !prev_redirect
         io.decode_res.bits(i).bits := decoder.io.out.bits
     }
 

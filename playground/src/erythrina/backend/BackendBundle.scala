@@ -85,6 +85,7 @@ class InstExInfo extends ErythBundle {
 
     // branch prediction
     val bpu_pred = new BPUPredInfo
+    val decode_corrected = Bool()   // whether the decode stage has corrected the branch prediction
 
     val real_taken = Bool()     // real branch result
     val real_target = UInt(PAddrBits.W)

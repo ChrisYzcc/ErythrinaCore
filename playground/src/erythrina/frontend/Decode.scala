@@ -154,14 +154,15 @@ class Decoder extends ErythModule with InstrType{
     out.valid := in.valid
     out.bits := rsp_instExInfo
 
-    // check for jal & ret
+    // check for jal
     val is_jal_jmp = instr_type === TypeJ && fuOpType === BRUop.jal
-    val is_jalr_jmp = instr_type === TypeJ && fuOpType === BRUop.jalr && rs1 === 0.U
-    val target = Mux(is_jal_jmp, pc + imm, Cat(imm(XLEN - 1, 1), 0.U(1.W)))
+    val target = pc + imm
 
     val pred = in.bpu_pred
-    val direction_err = fuType === FuType.bru && (is_jal_jmp || is_jalr_jmp) && !pred.taken
-    val target_err = fuType === FuType.bru && (is_jal_jmp || is_jalr_jmp) && pred.taken && pred.target =/= target
+    val direction_err = fuType === FuType.bru && is_jal_jmp && !pred.taken
+    val target_err = fuType === FuType.bru && is_jal_jmp && pred.taken && pred.target =/= target
+
+    out.bits.decode_corrected := direction_err || target_err
 
     io.redirect.valid := out.valid && (direction_err || target_err)
     io.redirect.bits.npc := target
@@ -172,5 +173,4 @@ class Decoder extends ErythModule with InstrType{
     io.bpu_upt.bits.pc := pc
     io.bpu_upt.bits.taken := true.B
     io.bpu_upt.bits.ghr := pred.ghr
-
 }
